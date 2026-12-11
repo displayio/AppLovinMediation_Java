@@ -1,10 +1,12 @@
 package com.applovin.mediation.adapters;
 
 import android.app.Activity;
+import android.content.Context;
 import android.util.Log;
 import android.view.ViewGroup;
 
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.Map;
 
 import com.applovin.mediation.MaxAdFormat;
@@ -28,7 +30,6 @@ import com.brandio.ads.containers.BannerContainer;
 import com.brandio.ads.containers.InfeedContainer;
 import com.brandio.ads.containers.InlineContainer;
 import com.brandio.ads.containers.InterscrollerContainer;
-import com.brandio.ads.containers.MediumRectangleContainer;
 import com.brandio.ads.exceptions.DIOError;
 import com.brandio.ads.listeners.AdEventListener;
 import com.brandio.ads.listeners.AdRequestListener;
@@ -37,7 +38,6 @@ import com.brandio.ads.placements.BannerPlacement;
 import com.brandio.ads.placements.InfeedPlacement;
 import com.brandio.ads.placements.InlinePlacement;
 import com.brandio.ads.placements.InterscrollerPlacement;
-import com.brandio.ads.placements.MediumRectanglePlacement;
 import com.brandio.ads.placements.Placement;
 import com.brandio.ads.request.AdRequest;
 import com.brandio.ads.request.AdRequestBuilder;
@@ -47,6 +47,8 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
     public static final String TAG = "DioAdapter";
     public static final String DIO_AD_REQUEST = "dioAdRequest";
     private static final String SERVER_PARAM_APP_ID = "app_id";
+    private static final EnumSet<AdUnitType> AD_VIEW_TYPES = EnumSet.of(AdUnitType.BANNER,
+            AdUnitType.INFEED, AdUnitType.INTERSCROLLER, AdUnitType.INLINE);
     private final Map<AdUnitType, Ad> loadedAds = new EnumMap<>(AdUnitType.class);
 
     public DisplayIOMediationAdapter(AppLovinSdk appLovinSdk) {
@@ -72,8 +74,9 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
                     null
             );
 
+            Context context = activity != null ? activity : getApplicationContext();
             AppLovinSdkUtils.runOnUiThread(() -> Controller.getInstance().init(
-                    activity, appID, new SdkInitListener() {
+                    context, appID, new SdkInitListener() {
                         @Override
                         public void onInit() {
                             onCompletionListener.onCompletion(
@@ -316,6 +319,15 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
         }
 
         AdUnitType placementType = placement.getType();
+        boolean supported = inlineAdListener != null
+                ? AD_VIEW_TYPES.contains(placementType)
+                : placementType == AdUnitType.INTERSTITIAL;
+        if (!supported) {
+            Log.e(TAG, "Placement type " + placementType + " (" + plcID + ") is not supported for this ad format");
+            notifyError(inlineAdListener, interstitialListener, rewardedListener, MaxAdapterError.INVALID_CONFIGURATION);
+            return;
+        }
+
         AdRequest adRequest = (AdRequest) maxAdapterResponseParameters.getLocalExtraParameters().get(DIO_AD_REQUEST);
 
         boolean isUsed = false;
@@ -361,11 +373,6 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
                                 .getContainer(adRequestId);
                         bannerContainer.bindTo(adView);
                         break;
-                    case MEDIUMRECTANGLE:
-                        MediumRectangleContainer mediumRectangleContainer = ((MediumRectanglePlacement) placement)
-                                .getContainer(adRequestId);
-                        mediumRectangleContainer.bindTo(adView);
-                        break;
                     case INFEED:
                         InfeedContainer infeedContainer =
                                 ((InfeedPlacement) placement).getContainer(adRequestId);
@@ -393,10 +400,9 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
 
                             @Override
                             public void onFailedToShow(Ad ad, DIOError dioError) {
-                                notifyError(inlineAdListener,
-                                        interstitialListener,
-                                        rewardedListener,
-                                        MaxAdapterError.AD_DISPLAY_FAILED);
+                                if (inlineAdListener != null) {
+                                    inlineAdListener.onAdViewAdDisplayFailed(MaxAdapterError.AD_DISPLAY_FAILED);
+                                }
                             }
 
                             @Override

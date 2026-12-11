@@ -46,7 +46,6 @@ public class MainActivity extends AppCompatActivity {
     private static final String INTERSTITIAL = "09d80a95e7f64732";
     private static final String REWARDED = "f31c504d046cfc08";
     private static final String BANNER = "b1d6cd3a7afb3c18";
-    private static final String MEDIUMRECT = "84aa2c413758352d";
     private static final String INFEED = "ade4738d7fdfe241";
     private static final String INTERSCROLLER = "f36b84f04ea1ba27";
     private static final String INLINE = "0eb79d222a7fc0b8";
@@ -89,9 +88,6 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.button_banner).setOnClickListener(view -> {
             createAd(AdUnitType.BANNER);
         });
-        findViewById(R.id.button_medium_rect).setOnClickListener(view -> {
-            createAd(AdUnitType.MEDIUMRECTANGLE);
-        });
         findViewById(R.id.button_infeed).setOnClickListener(view -> {
             createAd(AdUnitType.INFEED);
         });
@@ -116,7 +112,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.button_banner).setEnabled(true);
-        findViewById(R.id.button_medium_rect).setEnabled(true);
         findViewById(R.id.button_infeed).setEnabled(true);
         findViewById(R.id.button_interstitial).setEnabled(true);
         findViewById(R.id.button_rewarded).setEnabled(true);
@@ -149,9 +144,6 @@ public class MainActivity extends AppCompatActivity {
                 return;
             case BANNER:
                 adView = new MaxAdView(BANNER, this);
-                break;
-            case MEDIUMRECTANGLE:
-                adView = new MaxAdView(MEDIUMRECT, this);
                 break;
             case INFEED:
                 createFeedTypeAd(INFEED);

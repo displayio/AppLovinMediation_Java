@@ -34,13 +34,6 @@
             android:text="@string/banner" />
 
         <Button
-            android:id="@+id/button_medium_rect"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:enabled="false"
-            android:text="@string/medium_rect" />
-
-        <Button
             android:id="@+id/button_infeed"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

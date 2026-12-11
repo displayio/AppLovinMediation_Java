@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">AppLovinMediation</string>
     <string name="banner">Banner</string>
-    <string name="medium_rect">Medium Rect</string>
     <string name="infeed">Infeed</string>
     <string name="interstitial">Interstitial</string>
     <string name="rewarded">Rewarded</string>
