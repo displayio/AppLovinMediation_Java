@@ -119,7 +119,7 @@ public class ListActivity extends AppCompatActivity {
 
             }
         });
-//        MainActivity.addCustomAdRequestData(null, null, adView);
+        // To pass your own request data to Display.io, call addCustomAdRequestData(null, null, adView) before loadAd()
         adView.loadAd();
         return adView;
     }

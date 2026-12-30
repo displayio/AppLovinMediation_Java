@@ -2,6 +2,11 @@
 
 Display.io custom adapter for AppLovin MAX, Android.
 
+## 5.8.4
+
+### Changed
+- Built against Display.io SDK 5.8.4.
+
 ## 5.8.3
 
 ### Changed

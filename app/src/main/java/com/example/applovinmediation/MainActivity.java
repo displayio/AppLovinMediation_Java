@@ -159,12 +159,10 @@ public class MainActivity extends AppCompatActivity {
         adView.setLayoutParams(new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, 800));
         adView.setGravity(Gravity.CENTER);
         adView.setBackgroundColor(Color.WHITE);
-//        adView.setExtraParameter( "allow_pause_auto_refresh_immediately", "true" );
-//        adView.stopAutoRefresh();
         rootAdView.removeAllViews();
         rootAdView.addView(adView);
 
-//        addCustomAdRequestData(null, null, adView);
+        // To pass your own request data to Display.io, call addCustomAdRequestData(null, null, adView) before loadAd()
         adView.loadAd();
     }
 
@@ -202,7 +200,7 @@ public class MainActivity extends AppCompatActivity {
                 Log.e(TAG, "MaxInterstitialAd onAdDisplayFailed!");
             }
         });
-//        addCustomAdRequestData(interstitialAd, null, null);
+        // To pass your own request data to Display.io, call addCustomAdRequestData(interstitialAd, null, null) before loadAd()
         interstitialAd.loadAd();
     }
 
@@ -248,7 +246,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-//        addCustomAdRequestData(null, rewardedAd, null);
+        // To pass your own request data to Display.io, call addCustomAdRequestData(null, rewardedAd, null) before loadAd()
         rewardedAd.loadAd();
     }
 
@@ -300,7 +298,7 @@ public class MainActivity extends AppCompatActivity {
         Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     }
 
-    // here is the example how to add customized ad request to Display.io network
+    // Example: pass your own request data to Display.io through the MAX local extra parameters
     protected static void addCustomAdRequestData(MaxInterstitialAd interstitialAd,
                                                  MaxRewardedAd rewardedAd,
                                                  MaxAdView maxAdView) {

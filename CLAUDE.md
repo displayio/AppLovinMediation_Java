@@ -40,7 +40,7 @@ AppLovin SDK key and MAX ad unit IDs are constants in `MainActivity`; DIO app `7
 
 - `com.brandio.ads:sdk` and `com.applovin:applovin-sdk` appear in both `applovin-adapter/build.gradle`
   and `app/build.gradle` — keep them identical.
-- Current versions: DIO SDK 5.8.3 · AppLovin SDK 13.7.1 · adapter 5.8.3.
+- Current versions: DIO SDK 5.8.4 · AppLovin SDK 13.7.1 · adapter 5.8.4.
 - AppLovin SDK 13.6.4+ requires minSdk 24, so the test app uses minSdk 24; the adapter module keeps 21.
 - `./gradlew :app:assembleDebug` to build; `./gradlew :applovin-adapter:makeAar` produces
   `applovin-adapter/outputs/adapter-applovin-<version>.aar` (release only).

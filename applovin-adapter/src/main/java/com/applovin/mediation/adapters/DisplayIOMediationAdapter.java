@@ -124,7 +124,6 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
         }
     }
 
-    //inline ads
     @Override
     public void loadAdViewAd(MaxAdapterResponseParameters maxAdapterResponseParameters,
                              MaxAdFormat maxAdFormat,
@@ -145,7 +144,6 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
         );
     }
 
-    //interstitial ads
     @Override
     public void loadInterstitialAd(MaxAdapterResponseParameters maxAdapterResponseParameters,
                                    Activity activity,
@@ -163,7 +161,6 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
         );
     }
 
-    //rewarded video ads
     @Override
     public void loadRewardedAd(MaxAdapterResponseParameters maxAdapterResponseParameters,
                                Activity activity,
@@ -181,7 +178,6 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
         );
     }
 
-    //interstitial ads
     @Override
     public void showInterstitialAd(MaxAdapterResponseParameters maxAdapterResponseParameters,
                                    Activity activity, MaxInterstitialAdapterListener
@@ -230,7 +226,6 @@ public class DisplayIOMediationAdapter extends MediationAdapterBase implements M
         }
     }
 
-    //rewarded video ads
     @Override
     public void showRewardedAd(MaxAdapterResponseParameters maxAdapterResponseParameters,
                                Activity activity,
